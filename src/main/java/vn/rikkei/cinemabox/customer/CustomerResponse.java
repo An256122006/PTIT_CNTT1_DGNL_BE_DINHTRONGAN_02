@@ -2,7 +2,6 @@ package vn.rikkei.cinemabox.customer;
 
 import java.time.LocalDateTime;
 
-/** DTO trả ra ngoài. Không trả entity trực tiếp từ controller. */
 public record CustomerResponse(
         Long id,
         String fullName,
