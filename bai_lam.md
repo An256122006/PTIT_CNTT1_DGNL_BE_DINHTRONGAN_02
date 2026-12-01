@@ -25,6 +25,14 @@ Trừ ghế trước (decreaseSeats), sau đó gọi PaymentGateway.charge(). N�
 
 ### Test bạn đã viết (tên lớp, tên test, mỗi test kiểm tra điều gì)
 
+Lớp: BookingApiTest (src/test/java/vn/rikkei/cinemabox/BookingApiTest.java)
+
+- datVeThanhCongGiuGiamGiaGold: đặt vé khách GOLD, kiểm tra totalAmount giảm 15% (120000×2×0.85=204000), status CONFIRMED, paymentRef có giá trị, available_seats giảm từ 10 còn 8
+- thanhToanThatBaiThiHoanTac: tổng tiền 1.200.000đ > hạn mức 1.000.000đ → 402 PAYMENT_FAILED, available_seats giữ nguyên 10, không có booking CONFIRMED nào
+- khongDuGheTraVe409: suất chiếu chỉ còn 2 ghế, đặt 3 vé → 409 CONFLICT, available_seats vẫn 2, không có booking
+- thieuTruongBatBuocTraVe400: request thiếu showtimeId và quantity → 400 VALIDATION_FAILED
+- datVeDongThoiKhongVuotGhe: 10 thread đồng thời đặt 1 suất chiếu 5 ghế → đúng 5 thành công (201), 5 bị 409, available_seats=0, mọi vé CONFIRMED đều có payment_ref
+
 ### Nhật ký dùng AI
 
 | # | Bạn hỏi AI điều gì | AI gợi ý gì | Bạn giữ / sửa / bỏ, vì sao |
